@@ -39,7 +39,7 @@ Done in onevizion-claude v0.4.0 (2026-11-11, Onevizion/onevizion-claude#1) as `o
   for any OneVizion system and is installed from its own marketplace. Re-listing it here (as oneteam
   0.1.0–0.2.0 did, via `git-subdir`) created a second `onevizion@oneteam` copy that clashed with
   `onevizion@onevizion`.
-- [ ] **Blocker for staff outside DevOps:** onevizion-claude is private with only `devops` access, so
-      their install can't fetch the dependency. Before rollout, give the staff who need it read
-      access to onevizion-claude (or make it internal), and test an install as a non-DevOps user.
+- [x] onevizion-claude made `internal` on 2026-11-11 (was private, `devops` only), so every org
+      member can fetch the dependency. Both repos are now internal.
+- [ ] Test a full install as a non-DevOps org member before announcing it.
 - Later option: publish to the org's claude.ai plugin catalog for people who aren't GitHub org members.

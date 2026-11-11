@@ -30,7 +30,8 @@ works on every instance. Knowledge of what the OneTeam Case fields mean belongs 
 /plugin install oneteam@oneteam
 ```
 
-You need read access to Onevizion/onevizion-claude (see [PLAN.md](PLAN.md), Distribution).
+Both repos are internal: any Onevizion GitHub org member can install, signed in to GitHub with git
+credentials (`gh auth login` is enough). Each person uses their own OneTeam API token.
 
 Then connect to OneTeam with `/onevizion:connect` (URL `https://trackor.onevizion.com`).
 
