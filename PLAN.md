@@ -33,7 +33,9 @@ Done in onevizion-claude v0.4.0 (2026-11-11, Onevizion/onevizion-claude#1) as `o
 
 - Staff install with `/plugin marketplace add Onevizion/oneteam-claude`.
 - `oneteam` declares `"dependencies": ["onevizion"]`; the marketplace lists `onevizion` with a
-  `git-subdir` source pointing at `Onevizion/onevizion-claude` `plugins/onevizion` on `main`.
+  `git-subdir` source pointing at `https://github.com/Onevizion/onevizion-claude.git` `plugins/onevizion` on `main`.
+  Use the full HTTPS URL: the `owner/repo` shorthand clones over SSH, which fails for anyone without
+  GitHub SSH keys (found 2026-11-11).
 - [ ] **Blocker for staff outside DevOps:** onevizion-claude is private with only `devops` access, so
       their install can't fetch the dependency. Before rollout, give the staff who need it read
       access to onevizion-claude (or make it internal), and test an install as a non-DevOps user.
