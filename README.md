@@ -1,0 +1,37 @@
+# oneteam-claude
+
+Internal Claude Code plugins for **OneTeam** (`trackor.onevizion.com`), OneVizion's own instance of
+the OneVizion platform. The first area is the **Case** system: reading, summarizing and commenting
+on support Cases.
+
+This repo is **internal**. It holds knowledge about how OneVizion runs OneTeam (field names,
+processes, workarounds) that must never ship to customers.
+
+## How it fits with onevizion-claude
+
+| Repo | Scope | Audience |
+|------|-------|----------|
+| [Onevizion/onevizion-claude](https://github.com/Onevizion/onevizion-claude) | Generic: connects Claude to **any** OneVizion instance (token, sync, platform API tools) | May become public; customers |
+| **Onevizion/oneteam-claude** (this repo) | OneTeam-specific skills and reference docs; no API code, no token handling | OneVizion staff only |
+
+The skills here do their work through onevizion-claude's generic tools. Platform API code (for
+example "read a Trackor record" or "post a chat message") belongs in onevizion-claude, because it
+works on every instance. Knowledge of what the OneTeam Case fields mean belongs here.
+
+## Install
+
+```
+/plugin marketplace add Onevizion/oneteam-claude
+/plugin install oneteam@oneteam
+```
+
+`oneteam` depends on the generic `onevizion` plugin, which this marketplace lists from
+onevizion-claude, so installing `oneteam` installs both. You need read access to
+Onevizion/onevizion-claude for that to work (see [PLAN.md](PLAN.md), Distribution).
+
+Then connect to OneTeam with `/onevizion:connect` (URL `https://trackor.onevizion.com`).
+
+## Status
+
+Scaffold only. The Case skills need generic record and chat tools in onevizion-claude first. See
+[PLAN.md](PLAN.md).
