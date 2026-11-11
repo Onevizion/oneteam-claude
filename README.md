@@ -31,7 +31,11 @@ Onevizion/onevizion-claude for that to work (see [PLAN.md](PLAN.md), Distributio
 
 Then connect to OneTeam with `/onevizion:connect` (URL `https://trackor.onevizion.com`).
 
-## Status
+## Skills
 
-Scaffold only. The Case skills need generic record and chat tools in onevizion-claude first. See
-[PLAN.md](PLAN.md).
+| Skill | What it does |
+|-------|--------------|
+| `/oneteam:case <number>` | Reads a Case and summarizes it: status, owners, problem, where it stands, key timeline, public thread, SLA flags. Read-only. Also triggers on "what's going on with case 194107". |
+
+Needs onevizion plugin v0.4.0 or later, connected to `https://trackor.onevizion.com`. More Case
+skills are planned in [PLAN.md](PLAN.md).

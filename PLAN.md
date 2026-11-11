@@ -12,17 +12,17 @@
 
 ## Prerequisite: generic tools in onevizion-claude
 
-onevizion-claude v0.3.0 has connect / status / sync only. The Case skills need these generic,
-tenant-agnostic tools added there first (its phase 3 "write paths" covers the guarded write):
+Done in onevizion-claude v0.4.0 (2026-11-11, Onevizion/onevizion-claude#1) as `ov_trackors_read`,
+`ov_chat_read` and `ov_chat_post`:
 
-- [ ] Read Trackor records by type with a field list and a filter (`GET /api/v3/trackor_types/<type>/trackors`).
-- [ ] Read a trackor's chat messages (`GET /api/v3/chats?trackor_id=…`, `GET /api/v3/chats/<id>/messages`).
-- [ ] Post a chat message, guarded: dry run, show the exact text, explicit confirmation
+- [x] Read Trackor records by type with a field list and a filter (`GET /api/v3/trackor_types/<type>/trackors`).
+- [x] Read a trackor's chat messages (`GET /api/v3/chats?trackor_id=…`, `GET /api/v3/chats/<id>/messages`).
+- [x] Post a chat message, guarded: dry run, show the exact text, explicit confirmation
       (`POST /api/v3/chats/<chat_id>/messages`).
 
 ## Skill backlog (plugin `oneteam`)
 
-- [ ] `case` — read a Case by number or id and summarize: title, status, type, Tier1/Tier3 owners,
+- [x] `case` (v0.2.0) — read a Case by number or id and summarize: title, status, type, Tier1/Tier3 owners,
       description, and the internal thread (newest first).
 - [ ] `case-comment` — post an internal comment to a Case (guarded; WAF-safe text, see reference).
 - [ ] `my-cases` — open Cases owned by the user, as a triage list.

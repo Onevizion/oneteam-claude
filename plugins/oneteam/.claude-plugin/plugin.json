@@ -1,6 +1,6 @@
 {
   "name": "oneteam",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Internal OneVizion skills for OneTeam (trackor.onevizion.com), starting with the Case system. Uses the onevizion plugin to connect.",
   "author": {
     "name": "OneVizion"
