@@ -6,21 +6,12 @@
   "metadata": {
     "description": "Internal OneVizion plugins for OneTeam (trackor.onevizion.com)"
   },
+  "allowCrossMarketplaceDependenciesOn": ["onevizion"],
   "plugins": [
     {
       "name": "oneteam",
       "source": "./plugins/oneteam",
-      "description": "Internal skills for OneTeam, starting with the Case system."
-    },
-    {
-      "name": "onevizion",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/Onevizion/onevizion-claude.git",
-        "path": "plugins/onevizion",
-        "ref": "main"
-      },
-      "description": "Generic OneVizion connection (token, sync, platform API). Listed here so installing oneteam pulls it in."
+      "description": "Internal skills for OneTeam, starting with the Case system. Requires onevizion from the onevizion marketplace (Onevizion/onevizion-claude)."
     }
   ]
 }

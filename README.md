@@ -20,16 +20,23 @@ works on every instance. Knowledge of what the OneTeam Case fields mean belongs 
 
 ## Install
 
+`oneteam` needs the generic `onevizion` plugin, installed from its own marketplace
+(Onevizion/onevizion-claude). Add both marketplaces, then install `oneteam`; its dependency on
+`onevizion@onevizion` installs that plugin too if you don't have it yet.
+
 ```
+/plugin marketplace add Onevizion/onevizion-claude
 /plugin marketplace add Onevizion/oneteam-claude
 /plugin install oneteam@oneteam
 ```
 
-`oneteam` depends on the generic `onevizion` plugin, which this marketplace lists from
-onevizion-claude, so installing `oneteam` installs both. You need read access to
-Onevizion/onevizion-claude for that to work (see [PLAN.md](PLAN.md), Distribution).
+You need read access to Onevizion/onevizion-claude (see [PLAN.md](PLAN.md), Distribution).
 
 Then connect to OneTeam with `/onevizion:connect` (URL `https://trackor.onevizion.com`).
+
+**Already have `onevizion@oneteam`?** Versions of this marketplace before oneteam 0.3.0 listed
+their own copy of onevizion. Keep only one copy: install `onevizion@onevizion`, then
+`/plugin uninstall onevizion@oneteam`. Two copies start two identical MCP servers.
 
 ## Skills
 

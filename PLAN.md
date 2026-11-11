@@ -9,6 +9,7 @@
 | D3 | Visibility | GitHub `internal` (every Onevizion org member can read and install). `devops` team has admin. |
 | D4 | Scope | Named for OneTeam, not just Cases, so other OneTeam apps (Monitoring Events, PagerDuty path) can get skills later. |
 | D5 | Writes | Internal Case comments: post only after the user confirms the exact text and Case. Public (customer-facing) comments: draft only. |
+| D6 | Dependency | Depend on `onevizion@onevizion` from its own marketplace; never re-list onevizion here. See Distribution. |
 
 ## Prerequisite: generic tools in onevizion-claude
 
@@ -31,11 +32,13 @@ Done in onevizion-claude v0.4.0 (2026-11-11, Onevizion/onevizion-claude#1) as `o
 
 ## Distribution
 
-- Staff install with `/plugin marketplace add Onevizion/oneteam-claude`.
-- `oneteam` declares `"dependencies": ["onevizion"]`; the marketplace lists `onevizion` with a
-  `git-subdir` source pointing at `https://github.com/Onevizion/onevizion-claude.git` `plugins/onevizion` on `main`.
-  Use the full HTTPS URL: the `owner/repo` shorthand clones over SSH, which fails for anyone without
-  GitHub SSH keys (found 2026-11-11).
+- Staff add two marketplaces, `Onevizion/onevizion-claude` (name `onevizion`) and
+  `Onevizion/oneteam-claude` (name `oneteam`), then install `oneteam@oneteam`.
+- D6 (2026-11-11): `oneteam` declares `"dependencies": ["onevizion@onevizion"]`, and this marketplace
+  sets `allowCrossMarketplaceDependenciesOn: ["onevizion"]`. onevizion is the general-purpose plugin
+  for any OneVizion system and is installed from its own marketplace. Re-listing it here (as oneteam
+  0.1.0–0.2.0 did, via `git-subdir`) created a second `onevizion@oneteam` copy that clashed with
+  `onevizion@onevizion`.
 - [ ] **Blocker for staff outside DevOps:** onevizion-claude is private with only `devops` access, so
       their install can't fetch the dependency. Before rollout, give the staff who need it read
       access to onevizion-claude (or make it internal), and test an install as a non-DevOps user.

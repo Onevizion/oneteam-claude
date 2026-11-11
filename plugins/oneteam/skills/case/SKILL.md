@@ -27,8 +27,11 @@ The tools come from the `onevizion` plugin and talk to whatever instance this fo
 ## 2. Work out which Case
 
 - A plain number such as `194373` is the **Case ID**, which is the `TRACKOR_KEY` filter.
-- A link: if it shows the Case ID, use that. If it only has a long internal id (10 or more digits),
-  use it as the `TRACKOR_ID` filter. If you can't tell, ask for the Case number.
+- A Case link looks like
+  `https://trackor.onevizion.com/form/ConfigAppForm.do?id=100111717094&ttid=100091565`. The `id`
+  value is the `TRACKOR_ID`; use it as the `TRACKOR_ID` filter. (`ttid=100091565` is the Cases
+  type; a different `ttid` means the link isn't a Case, so say so.) For any other link, ask for the
+  Case number.
 - No number given: ask for one. Don't search for "the right Case" on your own.
 
 ## 3. Read the Case record

@@ -7,7 +7,8 @@ before relying on them.
 ## Trackor type
 - Trackor type `Cases` (ttid 100091565).
 - Look up by Case number with `TRACKOR_KEY=<number>`, or by the id in the Case URL with
-  `TRACKOR_ID=<id>`. Don't list `TRACKOR_ID` in `fields=` (the API returns 404 "Can't find config
+  `TRACKOR_ID=<id>`. Case URLs look like
+  `https://trackor.onevizion.com/form/ConfigAppForm.do?id=<TRACKOR_ID>&ttid=100091565`. Don't list `TRACKOR_ID` in `fields=` (the API returns 404 "Can't find config
   field"); it comes back anyway.
 
 ## Fields
