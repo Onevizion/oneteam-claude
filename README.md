@@ -24,10 +24,11 @@ works on every instance. Knowledge of what the OneTeam Case fields mean belongs 
 (Onevizion/onevizion-claude). Add both marketplaces, then install `oneteam`; its dependency on
 `onevizion@onevizion` installs that plugin too if you don't have it yet.
 
-```
-/plugin marketplace add Onevizion/onevizion-claude
-/plugin marketplace add Onevizion/oneteam-claude
-/plugin install oneteam@oneteam
+```bash
+claude plugin marketplace add Onevizion/onevizion-claude
+claude plugin install onevizion@onevizion
+claude plugin marketplace add Onevizion/oneteam-claude
+claude plugin install oneteam@oneteam
 ```
 
 Both repos are internal: any Onevizion GitHub org member can install, signed in to GitHub with git
