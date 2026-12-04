@@ -35,6 +35,7 @@ Both repos are internal: any Onevizion GitHub org member can install, signed in 
 credentials (`gh auth login` is enough). Each person uses their own OneTeam API token.
 
 Then connect to OneTeam with `/onevizion:connect` (URL `https://trackor.onevizion.com`).
+Follow Instructions in [Onevizion/onevizion-claude](https://github.com/Onevizion/onevizion-claude#set-up-a-project)
 
 **Already have `onevizion@oneteam`?** Versions of this marketplace before oneteam 0.3.0 listed
 their own copy of onevizion. Keep only one copy: install `onevizion@onevizion`, then
