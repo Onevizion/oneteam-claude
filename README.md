@@ -46,6 +46,7 @@ their own copy of onevizion. Keep only one copy: install `onevizion@onevizion`, 
 | Skill | What it does |
 |-------|--------------|
 | `/oneteam:case <number>` | Reads a Case and summarizes it: status, owners, problem, where it stands, key timeline, public thread, SLA flags. Read-only. Also triggers on "what's going on with case 194107". |
+| `/oneteam:event-case <event>` | Groups related Monitoring Events under one Case: creates the Case from one event, links the rest, sets Event Type to Investigate, posts the analysis and solution. Shows the plan and asks before writing. |
 
-Needs onevizion plugin v0.4.0 or later, connected to `https://trackor.onevizion.com`. More Case
+Needs onevizion plugin v0.4.0 or later (v0.5.0 for `event-case`), connected to `https://trackor.onevizion.com`. More Case
 skills are planned in [PLAN.md](PLAN.md).

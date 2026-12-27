@@ -8,7 +8,7 @@
 | D2 | Layering | This repo is skills and reference docs only: no MCP server, no API code, no token handling. Skills call onevizion-claude's generic tools. |
 | D3 | Visibility | GitHub `internal` (every Onevizion org member can read and install). `devops` team has admin. |
 | D4 | Scope | Named for OneTeam, not just Cases, so other OneTeam apps (Monitoring Events, PagerDuty path) can get skills later. |
-| D5 | Writes | Internal Case comments: post only after the user confirms the exact text and Case. Public (customer-facing) comments: draft only. |
+| D5 | Writes | Internal Case comments: post only after the user confirms the exact text and Case. Public (customer-facing) comments: draft only. Field changes (2026-12-27, `event-case`): one approval of the full plan (records, values, text) covers its steps; anything that differs is asked again. |
 | D6 | Dependency | Depend on `onevizion@onevizion` from its own marketplace; never re-list onevizion here. See Distribution. |
 
 ## Prerequisite: generic tools in onevizion-claude
@@ -25,6 +25,9 @@ Done in onevizion-claude v0.4.0 (2026-11-11, Onevizion/onevizion-claude#1) as `o
 
 - [x] `case` (v0.2.0) — read a Case by number or id and summarize: title, status, type, Tier1/Tier3 owners,
       description, and the internal thread (newest first).
+- [x] `event-case` (v0.4.0) — one Case for a group of related Monitoring Events: create it from one event, link the
+      rest, set Event Type to Investigate, post analysis and solution. Asks before writing. Needs onevizion v0.5.0
+      (`search`, `ov_trackors_update`).
 - [ ] `case-comment` — post an internal comment to a Case (guarded; WAF-safe text, see reference).
 - [ ] `my-cases` — open Cases owned by the user, as a triage list.
 - [ ] `case-handoff` — history summary for handing a Case to someone else.

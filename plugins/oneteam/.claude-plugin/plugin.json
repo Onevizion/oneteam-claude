@@ -1,11 +1,11 @@
 {
   "name": "oneteam",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Internal OneVizion skills for OneTeam (trackor.onevizion.com), starting with the Case system. Uses the onevizion plugin to connect.",
   "author": {
     "name": "OneVizion"
   },
   "repository": "https://github.com/Onevizion/oneteam-claude",
-  "keywords": ["onevizion", "oneteam", "cases", "support"],
+  "keywords": ["onevizion", "oneteam", "cases", "monitoring", "support"],
   "dependencies": ["onevizion@onevizion"]
 }
