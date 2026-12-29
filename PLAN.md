@@ -8,7 +8,7 @@
 | D2 | Layering | This repo is skills and reference docs only: no MCP server, no API code, no token handling. Skills call onevizion-claude's generic tools. |
 | D3 | Visibility | GitHub `internal` (every Onevizion org member can read and install). `devops` team has admin. |
 | D4 | Scope | Named for OneTeam, not just Cases, so other OneTeam apps (Monitoring Events, PagerDuty path) can get skills later. |
-| D5 | Writes | Internal Case comments: post only after the user confirms the exact text and Case. Public (customer-facing) comments: draft only. Field changes (2026-12-27, `event-case`): one approval of the full plan (records, values, text) covers its steps; anything that differs is asked again. |
+| D5 | Writes | Internal Case comments: post only after the user confirms the exact text and Case. Public (customer-facing) comments: draft only. Field changes (2026-12-27, `event-case`; 2026-12-29, `new-case`): one approval of the full plan (records, values, text) covers its steps; anything that differs is asked again. |
 | D6 | Dependency | Depend on `onevizion@onevizion` from its own marketplace; never re-list onevizion here. See Distribution. |
 
 ## Prerequisite: generic tools in onevizion-claude
@@ -28,6 +28,10 @@ Done in onevizion-claude v0.4.0 (2026-11-11, Onevizion/onevizion-claude#1) as `o
 - [x] `event-case` (v0.4.0) — one Case for a group of related Monitoring Events: create it from one event, link the
       rest, set Event Type to Investigate, post analysis and solution. Asks before writing. Needs onevizion v0.5.0
       (`search`, `ov_trackors_update`).
+- [x] `new-case` (v0.5.0) — create one Case with no Monitoring Event behind it, under the right customer, with a
+      Tier 3 Owner and the findings. Asks before writing. Needs onevizion v0.6.0 (`ov_trackors_create`).
+- [ ] First real `new-case` run: check that the customer is linked and the account manager subscribed, then
+      update "Not yet tried" in `reference/cases.md`.
 - [ ] `case-comment` — post an internal comment to a Case (guarded; WAF-safe text, see reference).
 - [ ] `my-cases` — open Cases owned by the user, as a triage list.
 - [ ] `case-handoff` — history summary for handing a Case to someone else.
