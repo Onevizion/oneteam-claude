@@ -46,6 +46,53 @@ as `C_AGE_DAYS` as strings.
 Child types `InternalCaseComments` and `CaseComments` exist, but filtering them by
 `Cases.TRACKOR_ID=` returned HTTP 500. Read the wiki fields instead.
 
+## Creating a Case
+
+From the rules on `Cases`, read in December 2026. `/oneteam:new-case` follows this.
+
+**Required:** `C_TITLE`, `C_TYPE`, `C_SEVERITY`, `C_DESCRIPTION_MEMO`, and the customer as an `Accounts`
+**parent**. The API doesn't enforce the parent, but without it every later update fails with "Unable
+to set default Project Task".
+
+**Types in use:** Event, NOC Event, Config Event, DevOps Request, Change Request, Feature Request,
+Question, Onboarding/Offboarding. The full list is in the synced scheme.
+
+**Severity**, from the field's own help text:
+
+| Severity | When |
+|----------|------|
+| Critical | The application is down for all or most users, with no workaround |
+| High | Major functionality is unavailable |
+| Medium | A minor function doesn't work correctly; not time critical |
+| Low | Cosmetic issues, how-to questions, change, feature and DevOps requests |
+
+**What OneTeam does on creation** (rules 100091413, 100098542, 100100302):
+- Sets Status New, Created By and Created At, and locks the title.
+- Subscribes the creator and the customer's **account manager**. The second needs the `Accounts` parent
+  in the create call itself; linking the customer later doesn't do it.
+- Sets Owner Group: DevOps for a DevOps Request, otherwise Customer Care.
+- For a Critical NOC Event, adds the customer's primary and secondary contacts to Subscribers (Contacts).
+- Turns a title containing "source code request" into an urgent DevOps Request and subscribes more people.
+- Can start a time record for a creator who has the Automatic Time Tracking role.
+
+**What it does on the first update** (rule 100091433):
+- Sets the Project Task from the account's `ACCNT_DEFAULT_PROJECT_TASK`, or else from a General Support
+  task on an active maintenance project. It fails if it finds neither.
+- Copies Environment and version from the Website, replacing what was typed.
+
+**Tier 3 Owner:** a Critical NOC Event refuses updates and chat posts without one (rules 100096222 and
+100096242). That is all the rules say, but a post was once refused on a Case that is Medium today, and
+why is not known. So set the owner before posting on any Case.
+
+**Not yet tried** (as of 2026-12-29): the `Accounts` parent in the create call. It is in the API spec, but
+the one Case created by API so far was linked afterwards. Check the
+customer and `C_SUBSCRIBERS` on the first real run, then replace this note. A `Project_Task` parent has only
+been previewed. Nor has setting the owner on a Critical Case with no Monitoring Event. That moves the Case to
+Open and runs the SMS step (rule 100096302), whatever its type.
+
+**Name matching:** a plain key filter also matches part of a key, so "Acme" finds "Acme West". Put the
+value in double quotes for an exact match.
+
 ## Internal comments = the Case chat
 
 With the onevizion plugin (v0.4.0+), use `ov_chat_read` / `ov_chat_post` instead of calling these

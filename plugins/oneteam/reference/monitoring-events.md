@@ -46,9 +46,10 @@ The new Case is built from the event it was created from (`MONITORING.CreateEven
   automatically, Tier 3 empty, `C_MONITORING_EVENT` (Primary Monitoring Event) pointing back.
 - The DevOps subscribers are added and "on created" notifications go out.
 
-**Tier 3 Owner (`C_DEV_OWNER`)** takes a login such as `jdoe`. Until it is set, every post to the
-Case chat is refused ("Please assign Tier 3 Owner"). Setting it on a New, Critical Case moves the
-Case to Open and **sends an SMS** to the event's responsible people saying who is working on it.
+**Tier 3 Owner (`C_DEV_OWNER`)** takes a login such as `jdoe`. Until it is set, posts to the chat of a
+Critical NOC Event Case are refused ("Please assign Tier 3 Owner"), so always set it first. Setting it
+on a New, Critical Case moves the Case to Open and **sends an SMS** to the event's responsible people
+saying who is working on it.
 
 ## Finding events
 
